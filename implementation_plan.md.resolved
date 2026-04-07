@@ -1,0 +1,30 @@
+# Implementation Plan - Dispatch History & Fleet Reporting
+
+This plan outlines the steps to add advanced record-keeping and reporting features to the Smart City Rescue AI.
+
+## Proposed Changes
+
+### Database Layer
+- **[MODIFY] [database.py](file:///c:/Users/KIIT/Desktop/project/smart-city-rescue-ai/database.py)**: Update `emergency_log` table to include `timestamp`, [hospital](file:///c:/Users/KIIT/Desktop/project/smart-city-rescue-ai/app.py#127-144), `type`, and `lat/lng`.
+- **Migration**: Run a script to add missing columns to `emergency_log` in [rescue.db](file:///c:/Users/KIIT/Desktop/project/smart-city-rescue-ai/rescue.db).
+
+### Backend Logic (app.py)
+- **[MODIFY] [app.py](file:///c:/Users/KIIT/Desktop/project/smart-city-rescue-ai/app.py)**:
+    - Update `/recommend` to log full dispatch details (Timestamp, Hospital, Lat, Lng, Type).
+    - Update `/get_stats` to count "Today's" emergencies using SQL `DATE()`.
+    - Add `/get_history` endpoint to return the dispatch log for the Admin table.
+    - Add `/export_fleet` endpoint to generate and download a CSV of the active ambulance fleet.
+
+### Admin Dashboard (admin.html)
+- **[MODIFY] [admin.html](file:///c:/Users/KIIT/Desktop/project/smart-city-rescue-ai/templates/admin.html)**:
+    - Update stats counters to match user's request precisely ("Total Emergencies Today").
+    - Add a new "Dispatch History" card with a sortable table.
+    - Add "Export Fleet Report" button in the ambulance section.
+
+## Verification Plan
+### Automated Tests
+- Run `curl` to trigger `/recommend` and verify `emergency_log` entry.
+- Test `/export_fleet` endpoint via browser/curl.
+### Manual Verification
+- Verify stats counters update live on the Admin panel.
+- Check if the History table in Admin correctly displays recent dispatches.
